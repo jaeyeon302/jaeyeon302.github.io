@@ -17,6 +17,50 @@
     });
     console.log("hi mathjax")
   </script>
+
+  <script>
+    // Add class "has-math" to <p>/<li> in the article whose own text holds math, so CSS can
+    // widen their line spacing. Plain ES5 (IE9+) instead of CSS :has() for old browsers.
+    // Runs on DOMContentLoaded from the raw \( \) / \[ \] / $$ delimiters, so it does not
+    // depend on MathJax hooks; also recognises math MathJax already rendered.
+    (function () {
+      var BLOCK = { P: 1, LI: 1, UL: 1, OL: 1, DIV: 1, BLOCKQUOTE: 1, TABLE: 1, PRE: 1 };
+      function textHasMath(s) {
+        // \( \) and \[ \] come from kramdown's $$...$$; single $...$ is left raw by kramdown
+        // and rendered by MathJax (inlineMath '$'), so match a $...$ pair too.
+        return !!s && (s.indexOf("\\(") >= 0 || s.indexOf("\\[") >= 0 || /\$[^$]+\$/.test(s));
+      }
+      function nodeHasMath(n) {
+        if (n.nodeType === 3) return textHasMath(n.nodeValue);
+        if (n.nodeType !== 1 || BLOCK[n.tagName]) return false;
+        var c = " " + n.className + " ";
+        if (c.indexOf(" mjx-chtml ") >= 0 || c.indexOf(" MathJax_Preview ") >= 0) return true;
+        if (n.tagName === "SCRIPT") return (n.type || "").indexOf("math/tex") === 0;
+        if (n.getElementsByClassName && n.getElementsByClassName("mjx-chtml").length) return true;
+        return textHasMath(n.textContent);
+      }
+      function mark(tagName) {
+        var els = document.getElementsByTagName(tagName);
+        for (var i = 0; i < els.length; i++) {
+          var el = els[i], kids = el.childNodes;
+          for (var j = 0; j < kids.length; j++) {
+            if (nodeHasMath(kids[j])) {
+              if ((" " + el.className + " ").indexOf(" has-math ") < 0) {
+                el.className = el.className ? el.className + " has-math" : "has-math";
+              }
+              break;
+            }
+          }
+        }
+      }
+      function run() { mark("P"); mark("LI"); }
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", run, false);
+      } else {
+        run();
+      }
+    })();
+  </script>
   <title>
     {%- if page.title -%}
       {{ page.title }}
