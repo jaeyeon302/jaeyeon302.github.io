@@ -160,3 +160,24 @@ a{
 #backlink {
     font-size: x-large;
 }
+
+/* ---- Math spacing (MathJax 2 CommonHTML) ----
+ * Paragraphs/list items that contain math get more line spacing, inline math gets a
+ * little vertical padding, and lines of a multi-line equation (written with \) are
+ * spaced apart. Scoped to math only, so text-only posts are unchanged.
+ */
+article p:has(.mjx-chtml),
+article li:has(.mjx-chtml) {
+  line-height: 2;
+}
+.mjx-chtml {
+  padding: 0.15em 0 !important;
+}
+/* line-broken equations: MathJax stacks each line as .mjx-block inside .mjx-stack;
+   sub/superscript and over/under stacks use other child classes, so they are untouched */
+.mjx-stack > .mjx-block + .mjx-block {
+  margin-top: 0.45em;
+}
+.MJXc-display {
+  margin: 1.2em 0 !important;
+}

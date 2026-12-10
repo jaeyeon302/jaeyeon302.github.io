@@ -10,35 +10,35 @@ category: math
 
 # Inner Product Space
 
-Vector space $$X$$ + inner product $$<\cdot, \cdot>$$  = Inner Product Space
+Vector space $$X$$ + inner product $$\langle \cdot, \cdot \rangle$$  = Inner Product Space
 
-## Inner product $$<\cdot , \cdot >$$
+## Inner product $$\langle \cdot , \cdot \rangle$$
 
 아래의 성질을 만족하는 연산을 inner product 라고 한다.
 
-$$x,y \in (X,F)$$ 인 vector에 대해 $$<x,y>\in F$$ 를 출력하는 연산
+$$x,y \in (X,F)$$ 인 vector에 대해 $$\langle x,y \rangle\in F$$ 를 출력하는 연산
 
-1. $<x,y>=\overline{<y,x>}$
-2. $$<x,ay+bz> = a<x,y>+b<x,z>$$ → 뒤 쪽 argument에 대한 선형성
-    $$<ay+bz,x> = \overline{<x,ay+bz>} \\
-    = \overline{a<x,y>+b<x,z>}\\
-    =\overline{a}<y,x>+\overline{b}<z,x>$$
-3. $$<x,x> \geq 0$$ 이고 $$<x,x> = 0$$인 $$x=0$$ 밖에 없다.
+1. $\langle x,y \rangle=\overline{\langle y,x \rangle}$
+2. $$\langle x,ay+bz \rangle = a\langle x,y \rangle+b\langle x,z \rangle$$ → 뒤 쪽 argument에 대한 선형성
+    $$\langle ay+bz,x \rangle = \overline{\langle x,ay+bz \rangle} \\
+    = \overline{a\langle x,y \rangle+b\langle x,z \rangle}\\
+    =\overline{a}\langle y,x \rangle+\overline{b}\langle z,x \rangle$$
+3. $$\langle x,x \rangle \geq 0$$ 이고 $$\langle x,x \rangle = 0$$인 $$x=0$$ 밖에 없다.
 
 ### example)
 
-- $$x,y \in (C^n, C)$$ → $$<x,y> = \overline{x}^Ty=x^*y$$
-- $$x,y \in (R^n,R)$$ → $$<x,y> = x^Ty$$
-- $$x,y \in (C[t_0,t_1], R)$$ → $$<x,y> = \int_{t_0}^{t_1} x(t)g(t)dt$$
+- $$x,y \in (C^n, C)$$ → $$\langle x,y \rangle = \overline{x}^Ty=x^*y$$
+- $$x,y \in (R^n,R)$$ → $$\langle x,y \rangle = x^Ty$$
+- $$x,y \in (C[t_0,t_1], R)$$ → $$\langle x,y \rangle = \int_{t_0}^{t_1} x(t)g(t)dt$$
     - $$C[t_0,t_1]$$ 는 $$[t_0,t_1]$$에서 정의된 연속 함수
-- $$x,y \in (C^n[t_0,t_1], R)$$ → $$<x,y> = \int_{t_0}^{t_1} x(t)^Ty(t) dt$$
+- $$x,y \in (C^n[t_0,t_1], R)$$ → $$\langle x,y \rangle = \int_{t_0}^{t_1} x(t)^Ty(t) dt$$
     - $$(C^n[t_0,t_1], R)$$ 에 속하는 vector는 가령 이런 것들이 있다. $$\begin{bmatrix} f_1(\cdot), f_2(\cdot), ... , f_n(\cdot)\end{bmatrix}^T$$
 
 ## Orthogonal
 
 inner product 연산을 정의함으로서 두 vector가 수직인지 아닌지 이야기할 수 있게 된다.
 
-$$x \perp y \leftrightarrow <x,y> = 0$$
+$$x \perp y \leftrightarrow \langle x,y \rangle = 0$$
 
 집합 $$A,B$$가 수직이다,라는 뜻은  $$A$$에 속하는 임의의 vector $$x$$와 $$B$$에 속하는 임의의 vector $$y$$ 가 서로 수직이면 집합 $$A \perp B$$ 라고 한다.
 
@@ -50,8 +50,8 @@ $$X$$ : inner product space,
 $$Y$$ : subspace of $$X$$  
 라고 할 때, 
 
-$$Y$$의 orthogonal complement $$Y^{\perp}=\{x : <x,y>=0, \forall y \in Y\}$$ $$Y$$의 perp라고 말하기도 한다.  
-$$Y \cap Y^T = \{0\}$$ 인데, 왜냐하면 $$x\in Y \text{ and } x \in Y^\perp$$ 이면 $$<x,x> = 0$$ 이고 $$<x,x> = 0$$ 을 만족하는 vector $$x$$는 0밖에 없기 때문.
+$$Y$$의 orthogonal complement $$Y^{\perp}=\{x : \langle x,y \rangle=0, \forall y \in Y\}$$ $$Y$$의 perp라고 말하기도 한다.  
+$$Y \cap Y^T = \{0\}$$ 인데, 왜냐하면 $$x\in Y \text{ and } x \in Y^\perp$$ 이면 $$\langle x,x \rangle = 0$$ 이고 $$\langle x,x \rangle = 0$$ 을 만족하는 vector $$x$$는 0밖에 없기 때문.
 
 # Normed Space
 
@@ -98,19 +98,19 @@ vector space $$X,Y$$에 norm 이라는 연산자를 도입함으로써 함수 $$
 
 # Relationship between inner product space and normed space
 
-$$X$$ 가 Inner Product Space 이면 $$<\cdot, \cdot>$$ 이라는 Inner Product 연산자가 정의되어 있는데, $$<\cdot, \cdot>$$ 이라는 연산자의 성질로 $$\|x\|:=\sqrt{<x,x>}$$ 를 정의하여 Norm으로 쓸 수 있다.
+$$X$$ 가 Inner Product Space 이면 $$\langle \cdot, \cdot \rangle$$ 이라는 Inner Product 연산자가 정의되어 있는데, $$\langle \cdot, \cdot \rangle$$ 이라는 연산자의 성질로 $$\|x\|:=\sqrt{\langle x,x \rangle}$$ 를 정의하여 Norm으로 쓸 수 있다.
 
 실제로 Norm인지 확인하기 위해 Norm 성질 3가지를 체크해보면 된다.
 
 1. $$\|x\| > 0, \forall x \in X$$ 이고 $$\|x\| = 0 \leftrightarrow x=0$$  
-    $$<x,x> > 0, \forall x \in X$$  이고 $$<x,x> =0 \leftrightarrow x=0$$ 이므로 만족
+    $$\langle x,x \rangle > 0, \forall x \in X$$  이고 $$\langle x,x \rangle =0 \leftrightarrow x=0$$ 이므로 만족
 2. $ \|\|\alpha x \|\| = \|\alpha\| \|\|x\|\| $  
-    $$\|\alpha x\|=\sqrt{<\alpha x,  \alpha x>} = \sqrt{\alpha,\overline{\alpha}<x,x>}=|\alpha|\sqrt{<x,x>}=|\alpha| \|x\|$$
+    $$\|\alpha x\|=\sqrt{\langle \alpha x,  \alpha x \rangle} = \sqrt{\alpha,\overline{\alpha}\langle x,x \rangle}=|\alpha|\sqrt{\langle x,x \rangle}=|\alpha| \|x\|$$
 
 3. $ ||x+y|| \leq ||x|| + ||y|| $  
-    $$\|x+y\|^2 =<x+y,x+y>=<x,x>+<y,x>+<x,y>+<y,y>\\
-    = \|x\|^2 + 2Re{<x,y>} + \|y\|^2 \\
-    \leq \|x\|^2 + 2|<x,y>| + \|y\|^2 \\
+    $$\|x+y\|^2 =\langle x+y,x+y \rangle=\langle x,x \rangle+\langle y,x \rangle+\langle x,y \rangle+\langle y,y \rangle\\
+    = \|x\|^2 + 2\operatorname{Re}{\langle x,y \rangle} + \|y\|^2 \\
+    \leq \|x\|^2 + 2|\langle x,y \rangle| + \|y\|^2 \\
     \leq \|x\|^2 + 2\|x\|\|y\| +\|y\|^2 (\because \text{schwarz inequality})\\
     \\$$
 
@@ -118,26 +118,26 @@ $$X$$ 가 Inner Product Space 이면 $$<\cdot, \cdot>$$ 이라는 Inner Product 
 
     - **Schwarz Inequality**
 
-        $$\|x\|:=\sqrt{<x,x>}\rightarrow <x,y> \leq \|x\|\|y\| \\$$
+        $$\|x\|:=\sqrt{\langle x,x \rangle}\rightarrow \langle x,y \rangle \leq \|x\|\|y\| \\$$
 
         왜냐하면
 
-        $$<x+ay,x+ay> = <x+ay,x> + a<x+ay,y> \\
-        = <x,x>+\overline{a}<y,x>+a\overline{a}<y,y>+a<x,y> \\
-        = \|x\|^2 + \overline{a}<y,x>+ a<x,y>+a\overline{a}<y,y> $$
+        $$\langle x+ay,x+ay \rangle = \langle x+ay,x \rangle + a\langle x+ay,y \rangle \\
+        = \langle x,x \rangle+\overline{a}\langle y,x \rangle+a\overline{a}\langle y,y \rangle+a\langle x,y \rangle \\
+        = \|x\|^2 + \overline{a}\langle y,x \rangle+ a\langle x,y \rangle+a\overline{a}\langle y,y \rangle $$
 
-        $$<x+ay,x+ay> \geq 0, \forall a, \forall x, \forall y \neq 0$$
+        $$\langle x+ay,x+ay \rangle \geq 0, \forall a, \forall x, \forall y \neq 0$$
 
-        $$a = - {\overline{<x,y>} \over \|y\|^2}$$ 이라고 정해보자 그러면
+        $$a = - {\overline{\langle x,y \rangle} \over \|y\|^2}$$ 이라고 정해보자 그러면
 
-        $$\|x\|^2 + \overline{a}<y,x>+ a<x,y>+a\overline{a}<y,y> \\
-        = \|x\|^2 - {|<x,y>|^2 \over \|y\|^2}$$
+        $$\|x\|^2 + \overline{a}\langle y,x \rangle+ a\langle x,y \rangle+a\overline{a}\langle y,y \rangle \\
+        = \|x\|^2 - {|\langle x,y \rangle|^2 \over \|y\|^2}$$
 
-        $$\|x\|^2 - {|<x,y>|^2 \over \|y\|^2} \geq 0 \rightarrow \|x\|\cdot \|y\| \geq |<x,y>|$$
+        $$\|x\|^2 - {|\langle x,y \rangle|^2 \over \|y\|^2} \geq 0 \rightarrow \|x\|\cdot \|y\| \geq |\langle x,y \rangle|$$
 
 따라서 Inner Product Space면 Inner product를 이용해 norm을 정의할 수 있고 이로서 Normed space가 된다는 것을 확인했다.
 
-- 참고) $$<x,y> = 0 \rightarrow \|x+y\|^2 = \|x\|^2 + \|y\|^2$$  (피타고라스의 정리)
+- 참고) $$\langle x,y \rangle = 0 \rightarrow \|x+y\|^2 = \|x\|^2 + \|y\|^2$$  (피타고라스의 정리)
 
 # Orthonormalization
 
@@ -149,7 +149,7 @@ $$X$$ 가 Inner Product Space 이면 $$<\cdot, \cdot>$$ 이라는 Inner Product 
 
     $$A = \{1,sin(t), cos(t), sin(2t), cos(2t), ... , sin(kt), cos(kt), ... \}$$ 는 orthogonal set이다.
 
-    $$<sin(kt),cos(kt)> = \int_0^{2\pi} sin(kt)cos(kt) dt = \int_0^{2\pi} 0.5sin(2kt)dt = 0$$
+    $$\langle sin(kt),cos(kt) \rangle = \int_0^{2\pi} sin(kt)cos(kt) dt = \int_0^{2\pi} 0.5sin(2kt)dt = 0$$
 
     $$\|sin(kt)\| = \sqrt{\pi}$$, $$\|1\| = \sqrt{2\pi}$$
 
@@ -166,22 +166,22 @@ $$X : \text{ Inner product space}, \text{독립인 vector} : \{w_1 ,... ,w_n\}, 
 
 - Step 1: $$v_1 = { w_1 \over \|w_1\|}$$
 - Step 2:  
-$$u_2 = w_2 - <v_1,w_2>v_1$$    
+$$u_2 = w_2 - \langle v_1,w_2 \rangle v_1$$    
 $$v_2 = {u_2 \over \|u_2\|}$$   
 - Step 3:   
-$$u_3 = w_3 - <v_1, w_3>v_1 - <v_2,w_3>v_2$$  
+$$u_3 = w_3 - \langle v_1, w_3 \rangle v_1 - \langle v_2,w_3 \rangle v_2$$  
 $$v_3 = { u_3 \over \|u_3\|}$$  
 
 위 명제가 $$l$$ 까지 성립한다고 가정하고 $$l+1$$도 성립함을 유도해보자
 
-그리고 $$u_{l+1} = w_{l+1} - \sum_{j=1}^l < v_j,w_{l+1}>v_j$$ 라고 정의해보자
+그리고 $$u_{l+1} = w_{l+1} - \sum_{j=1}^l \langle v_j,w_{l+1} \rangle v_j$$ 라고 정의해보자
 
-- $$<v_i, u_{l+1}> = 0, (i=1, ... , l)$$
+- $$\langle v_i, u_{l+1} \rangle = 0, (i=1, ... , l)$$
 
-    $$<v_i,u_{l+1}> = <v_i,w_{l+1}>-<v_i,\sum_{j=1}^l < v_j,w_{l+1}>v_j> \\
-    = <v_i,w_{l+1}> - <v_i, <v_i,w_{l+1}>v_i> (\because <v_i,v_j>=0 \text{ for } i\neq j )\\
-    =<v_i,w_{l+1}>-<v_i,w_{l+1}><v_i,v_i> \\
-    = <v_i,w_{l+1}>\cdot(1-\|v_i\|^2)\\
+    $$\langle v_i,u_{l+1} \rangle = \langle v_i,w_{l+1} \rangle-\langle v_i,\sum_{j=1}^l \langle v_j,w_{l+1} \rangle v_j \rangle \\
+    = \langle v_i,w_{l+1} \rangle - \langle v_i, \langle v_i,w_{l+1} \rangle v_i \rangle (\because \langle v_i,v_j \rangle=0 \text{ for } i\neq j )\\
+    =\langle v_i,w_{l+1} \rangle-\langle v_i,w_{l+1} \rangle\langle v_i,v_i \rangle \\
+    = \langle v_i,w_{l+1} \rangle\cdot(1-\|v_i\|^2)\\
     = 0 (\because \|v_i\|^2 =1)$$
 
 - $$u_{l+1}$$ 은 $$w_1, .. , w_{l+1}$$ 의 선형 결합이고
@@ -200,15 +200,15 @@ $$x = y+z$$ 로 표현할 수 있고 이때의 $$y,z$$는 유일하다.
 
 **proof**
 
-$$y = \sum_{i=1}^k<v_i,x>v_i \in Y\\
+$$y = \sum_{i=1}^k\langle v_i,x \rangle v_i \in Y\\
 z = x-y \in Y^\perp$$
 
 라고 써보자
 
-$$<v_i,z> = <v_i,x>-<v_i,y>\\
-= <v_i,x> - <v_i, \sum_{i=1}^k<v_i,x>v_i>\\
-= <v_i,x> - <v_i,x><v_i,v_i> \\
-= <v_i,x>(1-<v_i,v_i>) = 0$$
+$$\langle v_i,z \rangle = \langle v_i,x \rangle-\langle v_i,y \rangle\\
+= \langle v_i,x \rangle - \langle v_i, \sum_{i=1}^k\langle v_i,x \rangle v_i \rangle\\
+= \langle v_i,x \rangle - \langle v_i,x \rangle\langle v_i,v_i \rangle \\
+= \langle v_i,x \rangle(1-\langle v_i,v_i \rangle) = 0$$
 
 이므로 $$z=x-y \in Y^\perp$$ 가 된다.
 
