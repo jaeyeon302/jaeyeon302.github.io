@@ -165,9 +165,11 @@ a{
  * Paragraphs/list items that contain math get more line spacing, inline math gets a
  * little vertical padding, and lines of a multi-line equation (written with \) are
  * spaced apart. Scoped to math only, so text-only posts are unchanged.
+ * "has-math" is added by the MathJax hook in _includes/head.html (no CSS :has(), so it
+ * also works in old browsers).
  */
-article p:has(.mjx-chtml),
-article li:has(.mjx-chtml) {
+article p.has-math,
+article li.has-math {
   line-height: 2;
 }
 .mjx-chtml {
