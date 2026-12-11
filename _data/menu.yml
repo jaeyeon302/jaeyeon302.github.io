@@ -13,6 +13,10 @@ entries:
       - title: <a href=' https://www.jaeyeonpark.kr/my-cv/cv/cv.pdf'>Curriculum Vitae</a>
       - title: <a href=' https://github.com/jaeyeon302'>Github</a>, <a href='https://www.linkedin.com/in/jaeyeonpark'>LinkedIn</a>, <a href='https://ieeexplore.ieee.org/author/37089983849'>IEEE Xplore</a>, <a href='https://arxiv.org/a/park_j_9.html'>arXiv</a>
       - title: <a href='about.html' id="aboutme">More about me...</a>
+  - title: "developed tools"
+    entries:
+      - title: "O'ahu: LeCroy Labnote Viewer"
+        url: /Oahu/
   - title: "research & paper"
     post_list:
       limit: 2
