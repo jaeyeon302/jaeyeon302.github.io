@@ -14,25 +14,6 @@
 // -------------- THEME SWITCHER -------------- //
 @mixin dark-appearance {
   filter: invert(1);
-  // Pre-inversion values render as EPFL black #212121 and body text #e6e6e6.
-  background: #dedede;
-  color: #191919;
-
-  // Dark #111 is rendered as #eee after inversion. Keep links identifiable
-  // with a fine matching underline, changing to EPFL red on hover/focus.
-  a[href], a[href]:visited {
-    color: #111;
-    text-decoration: underline;
-    text-decoration-color: #111;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-  a[href]:hover, a[href]:focus {
-    // Cyan is rendered as pure red (#ff0000) by the existing inversion.
-    text-decoration-color: #00ffff;
-    text-decoration-thickness: 2px;
-  }
-
   img {
     filter: invert(1);
 
