@@ -14,6 +14,17 @@
 // -------------- THEME SWITCHER -------------- //
 @mixin dark-appearance {
   filter: invert(1);
+
+  // The filter inverts these values: dark #111 becomes light #eee and cyan
+  // becomes the requested pure red (#ff0000). Keep visited links consistent.
+  a[href], a[href]:visited {
+    color: #111;
+    text-decoration: underline;
+    text-decoration-color: #00ffff;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
   img {
     filter: invert(1);
 
