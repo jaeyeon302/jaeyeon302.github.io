@@ -13,11 +13,18 @@
 
 // -------------- THEME SWITCHER -------------- //
 @mixin dark-appearance {
-  filter: invert(1);
-  img {
+  // Safari can sample the unfiltered body background for system areas.
+  // Keep the body black, and invert only the white content layer.
+  background: black;
+  .page-content {
+    min-height: 100vh;
+    background: white;
     filter: invert(1);
+    img {
+      filter: invert(1);
 
-    &.ioda { filter: invert(0); }
+      &.ioda { filter: invert(0); }
+    }
   }
 }
 
