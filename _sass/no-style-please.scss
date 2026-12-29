@@ -34,6 +34,13 @@ body[a="dark"] { @include dark-appearance; }
 // see: https://stackoverflow.com/a/61265706
 html, body { background: white; }
 
+// The root canvas sits outside the inverted body. Match its background to
+// the visible dark page, including Safari's overscroll area where supported.
+html[a="dark"] { background: black; }
+@media (prefers-color-scheme: dark) {
+  html[a="auto"] { background: black; }
+}
+
 
 
 html { height: 100%; }

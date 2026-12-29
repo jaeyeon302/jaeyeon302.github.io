@@ -2,6 +2,15 @@
   <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  {% assign appearance = site.theme_config.appearance | default: "auto" %}
+  {% if appearance == "dark" %}
+  <meta name="theme-color" content="#000000" />
+  {% elsif appearance == "light" %}
+  <meta name="theme-color" content="#ffffff" />
+  {% else %}
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  {% endif %}
 
   <script id="MathJax-script" async src="//mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML"></script>
 
