@@ -17,6 +17,8 @@ entries:
     entries:
       - title: "O'ahu: LeCroy Labnote Viewer"
         url: /Oahu/
+      - title: 'InstaTex: instant \(\LaTeX\) equation editor'
+        url: /Instantex/
   - title: "research & paper"
     post_list:
       limit: 2
